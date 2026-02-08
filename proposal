@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eternal Valentine Proposal</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #ffcccc, #ffe6e6);
+            color: #d63384;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        h1 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        .buttons {
+            margin: 20px 0;
+        }
+        button {
+            font-size: 1.2em;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .yes-btn {
+            background: #ff69b4;
+            color: white;
+        }
+        .yes-btn:hover {
+            background: #ff1493;
+        }
+        .no-btn {
+            background: #ccc;
+            color: #666;
+        }
+        .no-btn:hover {
+            background: #aaa;
+        }
+        .message {
+            font-size: 1.1em;
+            margin: 20px 0;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        .note {
+            display: none;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            max-width: 400px;
+            font-size: 1em;
+            line-height: 1.5;
+        }
+        .hearts {
+            font-size: 2em;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="game">
+        <h1>Will you be my Valentine for life? 💕</h1>
+        <div class="buttons">
+            <button class="yes-btn" id="yesBtn">Yes! 😍</button>
+            <button class="no-btn" id="noBtn">No 😅</button>
+        </div>
+        <div class="message" id="message"></div>
+    </div>
+    
+    <div class="note" id="note">
+        <h2>My Dearest Love,</h2>
+        <p>From the moment I met you, my world became brighter. Your smile lights up my days, your laughter is my favorite song, and your love is my everything. I promise to cherish you, support you, and love you endlessly. Will you be my forever Valentine? I love you more than words can say. 💖</p>
+        <div class="hearts">❤️❤️❤️</div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const message = document.getElementById('message');
+        const game = document.getElementById('game');
+        const note = document.getElementById('note');
+        let noCount = 0;
+
+        yesBtn.addEventListener('click', () => {
+            showNote();
+        });
+
+        noBtn.addEventListener('click', () => {
+            noCount++;
+            if (noCount === 1) {
+                message.textContent = "Are you sure? Think again! 😘";
+            } else if (noCount === 2) {
+                message.textContent = "Come on, my heart can't take it! Say yes? 💕";
+                noBtn.style.opacity = 0.5; // Make it harder to click
+            } else {
+                message.textContent = "Okay, fine... but I know you love me! 😉";
+                setTimeout(showNote, 2000); // Auto-proceed after 2 seconds
+                return;
+            }
+            message.style.opacity = 1;
+        });
+
+        function showNote() {
+            game.style.display = 'none';
+            note.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
